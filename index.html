@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Tua Azienda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .logo:hover {
+            color: #3498db;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 160px);
+        }
+
+        .page {
+            display: none;
+            padding: 3rem 0;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* Contact Info Cards */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .contact-card p {
+            margin-bottom: 0;
+        }
+
+        .contact-card a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #2980b9;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-info {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo" onclick="showPage('home')">La Tua Azienda</div>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('about')">Chi Siamo</a></li>
+                    <li><a onclick="showPage('services')">Servizi</a></li>
+                    <li><a onclick="showPage('projects')">Progetti</a></li>
+                    <li><a onclick="showPage('blog')">Blog</a></li>
+                    <li><a onclick="showPage('social')">Social</a></li>
+                    <li><a onclick="showPage('contact')">Contatti</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="container">
+                    <h1>Benvenuti nella Nostra Azienda</h1>
+                    <p>Soluzioni innovative per il vostro business</p>
+                    <a href="#" class="cta-button" onclick="showPage('services')">Scopri i Nostri Servizi</a>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <h2>La Nostra Missione</h2>
+                    <p>Ci dedichiamo a fornire soluzioni di alta qualità che aiutano le aziende a crescere e prosperare nel mercato moderno. Con la nostra esperienza e passione, trasformiamo le idee in realtà.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <section class="section">
+                <div class="container">
+                    <h2>Chi Siamo</h2>
+                    <p>Siamo un team di professionisti esperti con oltre 10 anni di esperienza nel settore. La nostra azienda è stata fondata con l'obiettivo di offrire servizi eccellenti e supporto dedicato ai nostri clienti.</p>
+                    <p>I nostri valori includono integrità, innovazione e dedizione al successo dei nostri clienti. Crediamo che ogni progetto sia unico e merita un approccio personalizzato.</p>
+                    <p>Il nostro team è composto da specialisti qualificati che lavorano insieme per garantire risultati di alta qualità in ogni progetto che intraprendiamo.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Services Page -->
+        <div id="services" class="page">
+            <section class="section">
+                <div class="container">
+                    <h2>I Nostri Servizi</h2>
+                    <p>Offriamo una gamma completa di servizi professionali per soddisfare le esigenze della vostra azienda.</p>
+                    
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <h3>Consulenza Strategica</h3>
+                            <p>Analisi approfondita e strategie personalizzate per il vostro business.</p>
+                        </div>
+                        <div class="service-card">
+                            <h3>Sviluppo Progetti</h3>
+                            <p>Dalla pianificazione all'implementazione di progetti complessi.</p>
+                        </div>
+                        <div class="service-card">
+                            <h3>Supporto Tecnico</h3>
+                            <p>Assistenza continua e manutenzione per garantire prestazioni ottimali.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Projects Page -->
+        <div id="projects" class="page">
+            <section class="section">
+                <div class="container">
+                    <h2>I Nostri Progetti</h2>
+                    <p>Scopri alcuni dei progetti più significativi che abbiamo realizzato per i nostri clienti.</p>
+                    
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <h3>Progetto Alpha</h3>
+                            <p>Sviluppo di una piattaforma digitale completa per l'ottimizzazione dei processi aziendali.</p>
+                        </div>
+                        <div class="service-card">
+                            <h3>Progetto Beta</h3>
+                            <p>Implementazione di soluzioni innovative per migliorare l'efficienza operativa del cliente.</p>
+                        </div>
+                        <div class="service-card">
+                            <h3>Progetto Gamma</h3>
+                            <p>Trasformazione digitale completa con integrazione di sistemi legacy e nuove tecnologie.</p>
+                        </div>
+                        <div class="service-card">
+                            <h3>Progetto Delta</h3>
+                            <p>Consulenza strategica e implementazione di processi di automazione per ridurre i costi operativi.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Blog Page -->
+        <div id="blog" class="page">
+            <section class="section">
+                <div class="container">
+                    <h2>Il Nostro Blog</h2>
+                    <p>Insights, novità e approfondimenti dal mondo del business e della tecnologia.</p>
+                    
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <h3>Le Tendenze del 2024</h3>
+                            <p>Analisi delle principali tendenze tecnologiche che stanno trasformando il mercato.</p>
+                        </div>
+                        <div class="service-card">
+                            <h3>Innovazione Digitale</h3>
+                            <p>Come la trasformazione digitale sta rivoluzionando i modelli di business tradizionali.</p>
+                        </div>
+                        <div class="service-card">
+                            <h3>Strategie di Crescita</h3>
+                            <p>Consigli pratici per sviluppare strategie efficaci di crescita aziendale sostenibile.</p>
+                        </div>
+                        <div class="service-card">
+                            <h3>Case Study</h3>
+                            <p>Esempi concreti di successi ottenuti attraverso l'implementazione delle nostre soluzioni.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Social Page -->
+        <div id="social" class="page">
+            <section class="section">
+                <div class="container">
+                    <h2>Seguici sui Social</h2>
+                    <p>Resta aggiornato sulle nostre novità e connettiti con la nostra community.</p>
+                    
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <h3>LinkedIn</h3>
+                            <p>Aggiornamenti professionali, insights del settore e opportunità di networking.</p>
+                            <a href="#" class="cta-button" style="margin-top: 1rem; display: inline-block;">Seguici</a>
+                        </div>
+                        <div class="service-card">
+                            <h3>Facebook</h3>
+                            <p>Notizie aziendali, eventi e contenuti per la nostra community di clienti e partner.</p>
+                            <a href="#" class="cta-button" style="margin-top: 1rem; display: inline-block;">Seguici</a>
+                        </div>
+                        <div class="service-card">
+                            <h3>Instagram</h3>
+                            <p>Dietro le quinte dell'azienda, momenti del team e progetti in corso.</p>
+                            <a href="#" class="cta-button" style="margin-top: 1rem; display: inline-block;">Seguici</a>
+                        </div>
+                        <div class="service-card">
+                            <h3>Twitter</h3>
+                            <p>Aggiornamenti in tempo reale, partecipazione a discussioni del settore e novità.</p>
+                            <a href="#" class="cta-button" style="margin-top: 1rem; display: inline-block;">Seguici</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <section class="section">
+                <div class="container">
+                    <h2>Contattaci</h2>
+                    <p>Siamo sempre pronti ad ascoltare le vostre esigenze e a fornire soluzioni su misura.</p>
+                    
+                    <!-- Contact Info Cards -->
+                    <div class="contact-info">
+                        <div class="contact-card">
+                            <h3>📍 Indirizzo</h3>
+                            <p>Via Roma, 123<br>00100 Roma (RM)<br>Italia</p>
+                        </div>
+                        <div class="contact-card">
+                            <h3>📞 Telefono</h3>
+                            <p><a href="tel:+390612345678">+39 06 1234 5678</a></p>
+                        </div>
+                        <div class="contact-card">
+                            <h3>✉️ Email e PEC</h3>
+                            <p><a href="mailto:info@tuaazienda.com">info@tuaazienda.com</a></p>
+                            <p style="margin-top: 0.5rem;"><a href="mailto:pec@tuaazienda.pec.it">pec@tuaazienda.pec.it</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Nome *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Oggetto</label>
+                                <input type="text" id="subject" name="subject">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Messaggio *</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Invia Messaggio</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 La Tua Azienda. Tutti i diritti riservati.</p>
+            <p class="footer-info">P.IVA: 12345678901</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const subject = formData.get('subject');
+            const message = formData.get('message');
+            
+            // Simple validation
+            if (!name || !email || !message) {
+                alert('Compila tutti i campi obbligatori');
+                return;
+            }
+            
+            // Simulate form submission
+            alert('Grazie per il tuo messaggio! Ti risponderemo al più presto.');
+            this.reset();
+        });
+
+        // Smooth scrolling for internal links
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click event to logo for home navigation
+            document.querySelector('.logo').addEventListener('click', function() {
+                showPage('home');
+            });
+        });
+    </script>
+</body>
+</html>
